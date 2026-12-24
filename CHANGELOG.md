@@ -85,6 +85,7 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Indexing a C, C++ or Objective-C file made of thousands of macro invocations, or of macros alone on their lines, no longer slows down with the square of its size.
 - Indexing a project that ships a large compiled JavaScript bundle, such as a Flutter web build, no longer takes minutes.
 - Fixed a rare crash on Windows where indexing could stop partway with exit code 0xC0000409 and a `UV_HANDLE_CLOSING` assertion.
+- In C#, a class with pointer code such as `*(p + 1)`, `*(int*)p` or `*p++ = x` no longer loses its methods from the index, and a call that is dereferenced or assigned to, like `*reader.Next()` or `Unsafe.Add(ref x, i) = v`, now links to its method.
 
 
 ## [1.6.7] - 2026-11-30
